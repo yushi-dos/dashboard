@@ -1,14 +1,3 @@
-/* ===========================================================
-   CAD Exchange Rate Dashboard — stylesheet
-   Static layout / typography / colour rules live here.
-   Truly dynamic, data-driven colours (which currency is which
-   hue, the currently-focused currency, etc.) are passed in from
-   CurrencyDashboard.jsx as CSS custom properties, e.g.:
-     style={{ '--accent': CUR_COLORS[currency] }}
-   Recharts itself (axis ticks, tooltip, line/bar colours) still
-   takes plain JS colour values — it renders SVG via props, not
-   CSS classes, so those can't move here.
-   =========================================================== */
 
 :root {
   --bg: #F5F7FA;
@@ -16,7 +5,7 @@
   --border: #E2E6EC;
   --ink: #1C2733;
   --accent: #2A5FA5;
-  --navbar: #123A63;      /* deep, obvious blue for the navbar */
+  --navbar: #123A63; 
   --navbar-ink: #FFFFFF;
 }
 

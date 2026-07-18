@@ -26,7 +26,7 @@ export default {
   barCard: {
     eyebrow: "Bar Chart",
     title: (monthLabel) => `Monthly Currency Comparison`,
-    caption: "Click a bar to jump to that currency's trend on the left. Bar height is the CAD value of one unit of each currency that month.",
+    caption: "Bar height is the CAD value of one unit of each currency the selected month.",
     selectLabel: "Select month",
     axisLabel: "CAD per unit",
   },
@@ -39,7 +39,6 @@ export default {
   currencyNote: "Yen shown per 100 ¥ for readability.",
   axisCAD: "CAD",
   source: "Source: Bank of Canada, monthly average exchange rates from bankofcanada.ca",
-  footerNote: "Rates are monthly averages, not end-of-day quotes. Amounts are in Canadian dollars (CAD).",
   loading: "Fetching live rates from the Bank of Canada…",
   errorTitle: "Couldn't load live exchange rates",
   retry: "Try again",

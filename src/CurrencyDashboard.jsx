@@ -394,7 +394,6 @@ export default function CurrencyDashboard() {
         {/* Footer */}
         <div className="footer">
           <p className="footer-source">{t.source}</p>
-          <p className="footer-note">{t.footerNote}</p>
         </div>
       </div>
     </div>

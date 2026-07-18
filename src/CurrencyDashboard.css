@@ -1,0 +1,426 @@
+/* ===========================================================
+   CAD Exchange Rate Dashboard — stylesheet
+   Static layout / typography / colour rules live here.
+   Truly dynamic, data-driven colours (which currency is which
+   hue, the currently-focused currency, etc.) are passed in from
+   CurrencyDashboard.jsx as CSS custom properties, e.g.:
+     style={{ '--accent': CUR_COLORS[currency] }}
+   Recharts itself (axis ticks, tooltip, line/bar colours) still
+   takes plain JS colour values — it renders SVG via props, not
+   CSS classes, so those can't move here.
+   =========================================================== */
+
+:root {
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --border: #E2E6EC;
+  --ink: #1C2733;
+  --accent: #2A5FA5;
+  --navbar: #123A63;      /* deep, obvious blue for the navbar */
+  --navbar-ink: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.dashboard-root {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  min-height: 100%;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  width: 100%;
+  background: var(--navbar);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 14px clamp(20px, 4vw, 48px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.navbar-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  color: var(--navbar-ink);
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--navbar-ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lang-toggle-icon {
+  opacity: 0.85;
+}
+
+/* ---------- Main container ---------- */
+
+.main-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 48px) 48px;
+}
+
+/* ---------- Info section ---------- */
+
+.info-box {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.info-label {
+  font-size: 15px;
+  font-weight: 790;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.info-text {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.82;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .info-content {
+    gap: 6px;
+  }
+}
+
+/* ---------- KPI row ---------- */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kpi-card.hero {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.kpi-card-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.kpi-card.hero .kpi-card-label {
+  opacity: 0.85;
+  color: #FFFFFF;
+}
+
+.kpi-card-value {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.kpi-card.hero .kpi-card-value {
+  color: #FFFFFF;
+}
+
+/* ---------- Charts grid & cards ---------- */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.card-caption {
+  font-size: 15px;
+  opacity: 0.8;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.chart-box {
+  width: 100%;
+  height: 280px;
+}
+
+.note-text {
+  font-size: 13px;
+  opacity: 0.55;
+  margin: 8px 0 0;
+}
+
+/* ---------- Controls: selects, buttons, toggles ---------- */
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-label {
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.select-input {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-input.currency-select {
+  border-color: var(--accent);
+}
+
+.overlay-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overlay-toggle.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.nav-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 7px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ---------- Legend chips (overlay mode) ---------- */
+
+.legend-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.55;
+  padding: 0;
+}
+
+.legend-chip.active {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-source {
+  font-size: 12px;
+  opacity: 0.6;
+  margin: 0;
+}
+
+.footer-note {
+  font-size: 12px;
+  opacity: 0.5;
+  margin: 4px 0 0;
+}
+
+/* ---------- Status panel (loading / error) ---------- */
+
+.status-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.status-loading-text {
+  font-size: 14px;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.status-error-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.status-error-detail {
+  font-size: 13px;
+  opacity: 0.6;
+  margin: 0;
+  max-width: 480px;
+}
+
+.retry-btn {
+  margin-top: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

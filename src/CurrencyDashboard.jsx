@@ -5,6 +5,8 @@ import {
 } from "recharts";
 import { Globe, ChevronLeft, ChevronRight, Layers, AlertTriangle, Loader2 } from "lucide-react";
 import "./CurrencyDashboard.css";
+import en from "./locales/en";
+import fr from "./locales/fr";
 
 // ---------------------------------------------------------------------------
 // Data fetched from the Bank of Canada Valet API
@@ -66,92 +68,7 @@ const CUR_COLORS = {
   GBP: "#8A5FBE", // muted violet
 };
 
-const T = {
-  en: {
-    locale: "en-CA",
-    title: "CAD Exchange Rate Dashboard",
-    intro: "This dashboard shows how the Canadian dollar exchange rates moves against major currencies throughout the year 2025. Every value shows how much one unit of a foreign currency was worth in Canadian dollars. Pick a currency to trace its trend, overlay all of them to compare at once, or click a bar in the snapshot to jump straight to that currency's trend.",
-    switchTo: "FR",
-    kpis: {
-      current: "Current rate",
-      highest: "Highest in 2025",
-      lowest: "Lowest in 2025",
-      change: "Change since January",
-    },
-    lineCard: {
-      eyebrow: "Line Chart",
-      title: (cur) => `${cur} to CAD`,
-      titleAll: "All currencies to CAD",
-      caption: "The line shows the monthly average rate throughout the year 2025.",
-      captionAll: "All four currencies overlaid. The selected currency is in bold.",
-      selectLabel: "Select a currency",
-      overlayLabel: "Overlay all currencies",
-      axisLabel: "CAD per unit",
-    },
-    barCard: {
-      eyebrow: "Bar Chart",
-      title: (monthLabel) => `Monthly Currency Comparison`,
-      caption: "Click a bar to jump to that currency's trend on the left. Bar height is the CAD value of one unit of each currency that month.",
-      selectLabel: "Select month",
-      axisLabel: "CAD per unit",
-    },
-    currency: {
-      USD: "US Dollar",
-      EUR: "Euro",
-      JPY: "Japanese Yen",
-      GBP: "British Pound",
-    },
-    currencyNote: "Yen shown per 100 ¥ for readability.",
-    axisCAD: "CAD",
-    source: "Source: Bank of Canada, monthly average exchange rates from bankofcanada.ca",
-    loading: "Fetching live rates from the Bank of Canada…",
-    errorTitle: "Couldn't load live exchange rates",
-    retry: "Try again",
-    infoLabel: "About this dashboard",
-  },
-  fr: {
-    locale: "fr-CA",
-    title: "Tableau de bord des taux de change en CAD",
-    intro: " Ce tableau de bord présente l'évolution du taux de change du dollar canadien par rapport aux principales monnaies tout au long de l'année 2025. Chaque valeur indique la contre-valeur en dollars canadiens d'une unité de monnaie étrangère. Sélectionnez une monnaie pour suivre son évolution, superposez-les toutes pour une comparaison simultanée, ou cliquez sur une barre du graphique récapitulatif pour accéder directement à la courbe d'évolution de la monnaie correspondante.",
-    switchTo: "EN",
-    kpis: {
-      current: "Taux actuel",
-      highest: "Plus élévée en 2025",
-      lowest: "Plus basse en 2025",
-      change: "Variation depuis janvier",
-    },
-    lineCard: {
-      eyebrow: "Graphique linéaire",
-      title: (cur) => `${cur} vers CAD`,
-      titleAll: "Toutes les monnaies en CAD",
-      caption: "La courbe représente le taux moyen mensuel tout au long de l'année 2025.",
-      captionAll: "LeSuperposition des quatre monnaies. La monnaie sélectionnée est en gras.",
-      selectLabel: "Choisir une monnaie",
-      overlayLabel: "Superposer les monnaies",
-      axisLabel: "CAD par unité",
-    },
-    barCard: {
-      eyebrow: "Graphique à barres",
-      title: (monthLabel) => `Comparaison mensuelle des monnaies`,
-      caption: "Cliquez sur une barre pour afficher la tendance de cette monnaie à gauche. La hauteur de la barre correspond à la valeur en CAD d'une unité de chaque monnaie ce mois-là.",
-      selectLabel: "Choisir le mois",
-      axisLabel: "CAD par unité",
-    },
-    currency: {
-      USD: "Dollar américain",
-      EUR: "Euro",
-      JPY: "Yen japonais",
-      GBP: "Livre sterling",
-    },
-    currencyNote: "Le yen est indiqué par 100 ¥ pour plus de lisibilité.",
-    axisCAD: "CAD",
-    source: "Source : Banque du Canada, taux de change moyens mensuels de bankofcanada.ca",
-    loading: "Récupération des taux en direct depuis la Banque du Canada…",
-    errorTitle: "Impossible de charger les taux en direct",
-    retry: "Réessayer",
-    infoLabel: "À propos ce tableau de bord",
-  },
-};
+const T = { en, fr };
 
 const CUR_ORDER = ["USD", "EUR", "JPY", "GBP"];
 const CUR_KEY = { USD: "usd", EUR: "eur", JPY: "jpy", GBP: "gbp" };
